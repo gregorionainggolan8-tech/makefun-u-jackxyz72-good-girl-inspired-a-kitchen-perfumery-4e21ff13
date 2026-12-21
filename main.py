@@ -21,7 +21,21 @@ Patch test: after curing, dab inside elbow, wait 24 hours. Use only with no itch
 """
 
 
+NOTES = ("almond", "coffee", "tuberose", "jasmine sambac", "tonka bean", "cacao", "vanilla")
+GRAMS = (2.0, 1.5, 1.5, 1.0, 1.0, 1.0, 1.0, 41.0)  # seven notes + solvent
+
+
+def validate(entry: str) -> None:
+    """Fail loudly rather than submit a recipe that breaks the gate."""
+    assert 1 <= len(entry) <= 1000, len(entry)
+    for note in NOTES:
+        assert note in entry, note
+    assert abs(sum(GRAMS) - 50.0) < 1e-9
+    assert abs(sum(GRAMS[:-1]) / sum(GRAMS) - 0.18) < 1e-9
+
+
 def main() -> None:
+    validate(ENTRY)
     output_dir = "/output"
     try:
         os.makedirs(output_dir, exist_ok=True)
